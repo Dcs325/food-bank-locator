@@ -177,3 +177,5 @@ npm run build
 - **Tailwind CSS** for responsive design
 - **Vite** for fast development and building
 - **JavaScript ES6+** with modern syntax# Force redeploy
+
+# Force rebuild Sat Aug  2 13:33:42 EDT 2025
