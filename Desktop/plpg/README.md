@@ -176,4 +176,4 @@ npm run build
 - **Google Gemini AI API** for intelligent path generation
 - **Tailwind CSS** for responsive design
 - **Vite** for fast development and building
-- **JavaScript ES6+** with modern syntax
+- **JavaScript ES6+** with modern syntax# Force redeploy
