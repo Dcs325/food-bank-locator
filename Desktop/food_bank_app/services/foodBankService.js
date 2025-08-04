@@ -294,8 +294,8 @@ class FoodBankService {
     return this.getFallbackData();
   }
 
-  // Search food banks by zip code with distance-based filtering (10-mile radius)
-  async getFoodBanksByZip(zipCode, radiusMiles = 10) {
+  // Search food banks by zip code with distance-based filtering (15-mile radius)
+  async getFoodBanksByZip(zipCode, radiusMiles = 15) {
     if (!zipCode) return [];
 
     // Get coordinates for the input zip code
@@ -534,24 +534,158 @@ class FoodBankService {
   // Fallback mock data if API is unavailable
   getFallbackData() {
     return [
-      { id: '1', name: 'City Harvest Food Bank', address: '123 Main St', borough: 'Manhattan', zip: '10001', hours: 'Mon-Fri: 9am-5pm', phone: '212-555-0001', type: 'Food Bank' },
-      { id: '2', name: 'Bronx Community Pantry', address: '456 River Ave', borough: 'Bronx', zip: '10451', hours: 'Tue, Thu: 10am-2pm', phone: '718-555-0002', type: 'Food Pantry' },
-      { id: '3', name: 'Brooklyn Cares Food Center', address: '789 Flatbush Ave', borough: 'Brooklyn', zip: '11226', hours: 'Wed, Fri: 11am-3pm', phone: '718-555-0003', type: 'Food Pantry' },
-      { id: '4', name: 'Brooklyn Heights Food Pantry', address: '55 Remsen St', borough: 'Brooklyn', zip: '11201', hours: 'Mon, Wed, Fri: 2pm-5pm', phone: '718-555-0006', type: 'Food Pantry' },
-      { id: '5', name: 'Park Slope Community Kitchen', address: '123 7th Ave', borough: 'Brooklyn', zip: '11215', hours: 'Tue, Thu: 12pm-4pm', phone: '718-555-0007', type: 'Soup Kitchen' },
-      { id: '6', name: 'Williamsburg Food Network', address: '456 Grand St', borough: 'Brooklyn', zip: '11211', hours: 'Wed, Sat: 10am-2pm', phone: '718-555-0008', type: 'Food Pantry' },
-      { id: '7', name: 'Crown Heights Community Center', address: '789 Eastern Pkwy', borough: 'Brooklyn', zip: '11213', hours: 'Mon-Fri: 11am-3pm', phone: '718-555-0009', type: 'Food Bank' },
-      { id: '8', name: 'Sunset Park Food Hub', address: '321 5th Ave', borough: 'Brooklyn', zip: '11220', hours: 'Tue, Thu, Sat: 9am-1pm', phone: '718-555-0010', type: 'Food Pantry' },
-      { id: '9', name: 'Bushwick Community Pantry', address: '654 Myrtle Ave', borough: 'Brooklyn', zip: '11221', hours: 'Wed, Fri: 1pm-5pm', phone: '718-555-0011', type: 'Food Pantry' },
-      { id: '10', name: 'Bay Ridge Food Center', address: '987 86th St', borough: 'Brooklyn', zip: '11209', hours: 'Mon, Wed: 10am-2pm', phone: '718-555-0012', type: 'Food Bank' },
-      { id: '11', name: 'Flatbush Community Kitchen', address: '147 Church Ave', borough: 'Brooklyn', zip: '11226', hours: 'Tue, Thu: 3pm-6pm', phone: '718-555-0013', type: 'Soup Kitchen' },
-      { id: '12', name: 'Red Hook Food Pantry', address: '258 Van Brunt St', borough: 'Brooklyn', zip: '11231', hours: 'Sat: 11am-3pm', phone: '718-555-0014', type: 'Food Pantry' },
-      { id: '13', name: 'Bensonhurst Community Center', address: '369 86th St', borough: 'Brooklyn', zip: '11214', hours: 'Mon, Wed, Fri: 12pm-4pm', phone: '718-555-0015', type: 'Food Bank' },
-      { id: '14', name: 'Fort Greene Food Network', address: '741 DeKalb Ave', borough: 'Brooklyn', zip: '11205', hours: 'Tue, Thu: 2pm-6pm', phone: '718-555-0016', type: 'Food Pantry' },
-      { id: '15', name: 'Sheepshead Bay Food Hub', address: '852 Sheepshead Bay Rd', borough: 'Brooklyn', zip: '11235', hours: 'Wed, Fri: 10am-2pm', phone: '718-555-0017', type: 'Food Pantry' },
-      { id: '16', name: 'Canarsie Community Kitchen', address: '963 Rockaway Pkwy', borough: 'Brooklyn', zip: '11236', hours: 'Mon, Thu: 1pm-5pm', phone: '718-555-0018', type: 'Soup Kitchen' },
-      { id: '17', name: 'Queens Outreach Food Pantry', address: '101 Queens Blvd', borough: 'Queens', zip: '11375', hours: 'Sat: 10am-1pm', phone: '718-555-0004', type: 'Food Pantry' },
-      { id: '18', name: 'Staten Island Food Hub', address: '202 Richmond Rd', borough: 'Staten Island', zip: '10304', hours: 'Mon, Wed: 1pm-4pm', phone: '718-555-0005', type: 'Food Bank' }
+      { 
+        id: '1', name: 'City Harvest Food Bank', address: '123 Main St', borough: 'Manhattan', zip: '10001', 
+        hours: 'Mon-Fri: 9am-5pm', phone: '212-555-0001', type: 'Food Bank',
+        latitude: 40.7505, longitude: -73.9934,
+        services: ['Fresh Produce', 'Prepared Meals', 'Clothing', 'Personal Care Items'],
+        languages: ['English', 'Spanish', 'Chinese'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: true },
+        operatingHours: { monday: '9:00-17:00', tuesday: '9:00-17:00', wednesday: '9:00-17:00', thursday: '9:00-17:00', friday: '9:00-17:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '2', name: 'Bronx Community Pantry', address: '456 River Ave', borough: 'Bronx', zip: '10451', 
+        hours: 'Tue, Thu: 10am-2pm', phone: '718-555-0002', type: 'Food Pantry',
+        latitude: 40.8205, longitude: -73.9246,
+        services: ['Fresh Produce', 'Canned Goods', 'Baby Formula'],
+        languages: ['English', 'Spanish'],
+        accessibility: { wheelchairAccessible: true, parking: false, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: '10:00-14:00', wednesday: 'closed', thursday: '10:00-14:00', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '3', name: 'Brooklyn Cares Food Center', address: '789 Flatbush Ave', borough: 'Brooklyn', zip: '11226', 
+        hours: 'Wed, Fri: 11am-3pm', phone: '718-555-0003', type: 'Food Pantry',
+        latitude: 40.6464, longitude: -73.9565,
+        services: ['Fresh Produce', 'Prepared Meals', 'Hygiene Products'],
+        languages: ['English', 'Spanish', 'Haitian Creole'],
+        accessibility: { wheelchairAccessible: false, parking: true, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: 'closed', wednesday: '11:00-15:00', thursday: 'closed', friday: '11:00-15:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '4', name: 'Brooklyn Heights Food Pantry', address: '55 Remsen St', borough: 'Brooklyn', zip: '11201', 
+        hours: 'Mon, Wed, Fri: 2pm-5pm', phone: '718-555-0006', type: 'Food Pantry',
+        services: ['Fresh Produce', 'Canned Goods', 'Bread & Bakery'],
+        languages: ['English', 'Arabic'],
+        accessibility: { wheelchairAccessible: true, parking: false, publicTransit: true },
+        operatingHours: { monday: '14:00-17:00', tuesday: 'closed', wednesday: '14:00-17:00', thursday: 'closed', friday: '14:00-17:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '5', name: 'Park Slope Community Kitchen', address: '123 7th Ave', borough: 'Brooklyn', zip: '11215', 
+        hours: 'Tue, Thu: 12pm-4pm', phone: '718-555-0007', type: 'Soup Kitchen',
+        services: ['Prepared Meals', 'Hot Soup', 'Beverages'],
+        languages: ['English', 'Spanish', 'French'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: '12:00-16:00', wednesday: 'closed', thursday: '12:00-16:00', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '6', name: 'Williamsburg Food Network', address: '456 Grand St', borough: 'Brooklyn', zip: '11211', 
+        hours: 'Wed, Sat: 10am-2pm', phone: '718-555-0008', type: 'Food Pantry',
+        services: ['Fresh Produce', 'Kosher Food', 'Baby Formula'],
+        languages: ['English', 'Spanish', 'Yiddish', 'Hebrew'],
+        accessibility: { wheelchairAccessible: false, parking: false, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: 'closed', wednesday: '10:00-14:00', thursday: 'closed', friday: 'closed', saturday: '10:00-14:00', sunday: 'closed' }
+      },
+      { 
+        id: '7', name: 'Crown Heights Community Center', address: '789 Eastern Pkwy', borough: 'Brooklyn', zip: '11213', 
+        hours: 'Mon-Fri: 11am-3pm', phone: '718-555-0009', type: 'Food Bank',
+        latitude: 40.6710, longitude: -73.9360,
+        services: ['Fresh Produce', 'Prepared Meals', 'Clothing', 'Job Training'],
+        languages: ['English', 'Spanish', 'Haitian Creole', 'French'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: true },
+        operatingHours: { monday: '11:00-15:00', tuesday: '11:00-15:00', wednesday: '11:00-15:00', thursday: '11:00-15:00', friday: '11:00-15:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '8', name: 'Sunset Park Food Hub', address: '321 5th Ave', borough: 'Brooklyn', zip: '11220', 
+        hours: 'Tue, Thu, Sat: 9am-1pm', phone: '718-555-0010', type: 'Food Pantry',
+        latitude: 40.6414, longitude: -74.0178,
+        services: ['Fresh Produce', 'Canned Goods', 'Personal Care Items'],
+        languages: ['English', 'Spanish', 'Chinese', 'Arabic'],
+        accessibility: { wheelchairAccessible: true, parking: false, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: '9:00-13:00', wednesday: 'closed', thursday: '9:00-13:00', friday: 'closed', saturday: '9:00-13:00', sunday: 'closed' }
+      },
+      { 
+        id: '9', name: 'Bushwick Community Pantry', address: '654 Myrtle Ave', borough: 'Brooklyn', zip: '11221', 
+        hours: 'Wed, Fri: 1pm-5pm', phone: '718-555-0011', type: 'Food Pantry',
+        latitude: 40.6915, longitude: -73.9274,
+        services: ['Fresh Produce', 'Prepared Meals', 'Hygiene Products'],
+        languages: ['English', 'Spanish'],
+        accessibility: { wheelchairAccessible: false, parking: true, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: 'closed', wednesday: '13:00-17:00', thursday: 'closed', friday: '13:00-17:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '10', name: 'Bay Ridge Food Center', address: '987 86th St', borough: 'Brooklyn', zip: '11209', 
+        hours: 'Mon, Wed: 10am-2pm', phone: '718-555-0012', type: 'Food Bank',
+        services: ['Fresh Produce', 'Canned Goods', 'Bread & Bakery', 'Clothing'],
+        languages: ['English', 'Arabic', 'Russian'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: false },
+        operatingHours: { monday: '10:00-14:00', tuesday: 'closed', wednesday: '10:00-14:00', thursday: 'closed', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '11', name: 'Flatbush Community Kitchen', address: '147 Church Ave', borough: 'Brooklyn', zip: '11226', 
+        hours: 'Tue, Thu: 3pm-6pm', phone: '718-555-0013', type: 'Soup Kitchen',
+        services: ['Prepared Meals', 'Hot Soup', 'Beverages', 'Clothing'],
+        languages: ['English', 'Spanish', 'Haitian Creole'],
+        accessibility: { wheelchairAccessible: true, parking: false, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: '15:00-18:00', wednesday: 'closed', thursday: '15:00-18:00', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '12', name: 'Red Hook Food Pantry', address: '258 Van Brunt St', borough: 'Brooklyn', zip: '11231', 
+        hours: 'Sat: 11am-3pm', phone: '718-555-0014', type: 'Food Pantry',
+        services: ['Fresh Produce', 'Canned Goods', 'Baby Formula'],
+        languages: ['English', 'Spanish'],
+        accessibility: { wheelchairAccessible: false, parking: true, publicTransit: false },
+        operatingHours: { monday: 'closed', tuesday: 'closed', wednesday: 'closed', thursday: 'closed', friday: 'closed', saturday: '11:00-15:00', sunday: 'closed' }
+      },
+      { 
+        id: '13', name: 'Bensonhurst Community Center', address: '369 86th St', borough: 'Brooklyn', zip: '11214', 
+        hours: 'Mon, Wed, Fri: 12pm-4pm', phone: '718-555-0015', type: 'Food Bank',
+        services: ['Fresh Produce', 'Prepared Meals', 'Clothing', 'Personal Care Items'],
+        languages: ['English', 'Chinese', 'Russian', 'Italian'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: true },
+        operatingHours: { monday: '12:00-16:00', tuesday: 'closed', wednesday: '12:00-16:00', thursday: 'closed', friday: '12:00-16:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '14', name: 'Fort Greene Food Network', address: '741 DeKalb Ave', borough: 'Brooklyn', zip: '11205', 
+        hours: 'Tue, Thu: 2pm-6pm', phone: '718-555-0016', type: 'Food Pantry',
+        services: ['Fresh Produce', 'Canned Goods', 'Hygiene Products'],
+        languages: ['English', 'Spanish', 'French'],
+        accessibility: { wheelchairAccessible: true, parking: false, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: '14:00-18:00', wednesday: 'closed', thursday: '14:00-18:00', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '15', name: 'Sheepshead Bay Food Hub', address: '852 Sheepshead Bay Rd', borough: 'Brooklyn', zip: '11235', 
+        hours: 'Wed, Fri: 10am-2pm', phone: '718-555-0017', type: 'Food Pantry',
+        services: ['Fresh Produce', 'Kosher Food', 'Baby Formula'],
+        languages: ['English', 'Russian', 'Hebrew'],
+        accessibility: { wheelchairAccessible: false, parking: true, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: 'closed', wednesday: '10:00-14:00', thursday: 'closed', friday: '10:00-14:00', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '16', name: 'Canarsie Community Kitchen', address: '963 Rockaway Pkwy', borough: 'Brooklyn', zip: '11236', 
+        hours: 'Mon, Thu: 1pm-5pm', phone: '718-555-0018', type: 'Soup Kitchen',
+        services: ['Prepared Meals', 'Hot Soup', 'Beverages'],
+        languages: ['English', 'Spanish', 'Haitian Creole'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: false },
+        operatingHours: { monday: '13:00-17:00', tuesday: 'closed', wednesday: 'closed', thursday: '13:00-17:00', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      },
+      { 
+        id: '17', name: 'Queens Outreach Food Pantry', address: '101 Queens Blvd', borough: 'Queens', zip: '11375', 
+        hours: 'Sat: 10am-1pm', phone: '718-555-0004', type: 'Food Pantry',
+        latitude: 40.7136, longitude: -73.8466,
+        services: ['Fresh Produce', 'Canned Goods', 'Personal Care Items'],
+        languages: ['English', 'Spanish', 'Korean', 'Chinese'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: true },
+        operatingHours: { monday: 'closed', tuesday: 'closed', wednesday: 'closed', thursday: 'closed', friday: 'closed', saturday: '10:00-13:00', sunday: 'closed' }
+      },
+      { 
+        id: '18', name: 'Staten Island Food Hub', address: '202 Richmond Rd', borough: 'Staten Island', zip: '10304', 
+        hours: 'Mon, Wed: 1pm-4pm', phone: '718-555-0005', type: 'Food Bank',
+        latitude: 40.6071, longitude: -74.0859,
+        services: ['Fresh Produce', 'Prepared Meals', 'Clothing', 'Job Training'],
+        languages: ['English', 'Spanish', 'Italian'],
+        accessibility: { wheelchairAccessible: true, parking: true, publicTransit: false },
+        operatingHours: { monday: '13:00-16:00', tuesday: 'closed', wednesday: '13:00-16:00', thursday: 'closed', friday: 'closed', saturday: 'closed', sunday: 'closed' }
+      }
     ];
   }
 
@@ -654,14 +788,140 @@ class FoodBankService {
   }
 
   // Clear cache (useful for testing or manual refresh)
+  // Advanced filtering methods
+  filterFoodBanks(foodBanks, filters = {}) {
+    let filtered = [...foodBanks];
+
+    // Filter by services
+    if (filters.services && filters.services.length > 0) {
+      filtered = filtered.filter(bank => 
+        filters.services.some(service => 
+          bank.services && bank.services.includes(service)
+        )
+      );
+    }
+
+    // Filter by accessibility
+    if (filters.accessibility) {
+      if (filters.accessibility.wheelchairAccessible !== undefined) {
+        filtered = filtered.filter(bank => 
+          bank.accessibility && 
+          bank.accessibility.wheelchairAccessible === filters.accessibility.wheelchairAccessible
+        );
+      }
+      if (filters.accessibility.parking !== undefined) {
+        filtered = filtered.filter(bank => 
+          bank.accessibility && 
+          bank.accessibility.parking === filters.accessibility.parking
+        );
+      }
+      if (filters.accessibility.publicTransit !== undefined) {
+        filtered = filtered.filter(bank => 
+          bank.accessibility && 
+          bank.accessibility.publicTransit === filters.accessibility.publicTransit
+        );
+      }
+    }
+
+    // Filter by languages
+    if (filters.languages && filters.languages.length > 0) {
+      filtered = filtered.filter(bank => 
+        filters.languages.some(language => 
+          bank.languages && bank.languages.includes(language)
+        )
+      );
+    }
+
+    // Filter by operating hours (Open Now / Open Today)
+    if (filters.operatingHours) {
+      const now = new Date();
+      const currentDay = now.toLocaleDateString('en-US', { weekday: 'lowercase' });
+      const currentTime = now.toTimeString().slice(0, 5); // HH:MM format
+
+      if (filters.operatingHours === 'openNow') {
+        filtered = filtered.filter(bank => {
+          if (!bank.operatingHours || !bank.operatingHours[currentDay]) return false;
+          const dayHours = bank.operatingHours[currentDay];
+          if (dayHours === 'closed') return false;
+          
+          const [openTime, closeTime] = dayHours.split('-');
+          return currentTime >= openTime && currentTime <= closeTime;
+        });
+      } else if (filters.operatingHours === 'openToday') {
+        filtered = filtered.filter(bank => {
+          if (!bank.operatingHours || !bank.operatingHours[currentDay]) return false;
+          return bank.operatingHours[currentDay] !== 'closed';
+        });
+      }
+    }
+
+    // Filter by food bank type
+    if (filters.type && filters.type.length > 0) {
+      filtered = filtered.filter(bank => 
+        filters.type.includes(bank.type)
+      );
+    }
+
+    return filtered;
+  }
+
+  // Get unique values for filter options
+  getFilterOptions(foodBanks) {
+    const services = new Set();
+    const languages = new Set();
+    const types = new Set();
+
+    foodBanks.forEach(bank => {
+      if (bank.services) {
+        bank.services.forEach(service => services.add(service));
+      }
+      if (bank.languages) {
+        bank.languages.forEach(language => languages.add(language));
+      }
+      if (bank.type) {
+        types.add(bank.type);
+      }
+    });
+
+    return {
+      services: Array.from(services).sort(),
+      languages: Array.from(languages).sort(),
+      types: Array.from(types).sort()
+    };
+  }
+
+  // Check if a food bank is currently open
+  isCurrentlyOpen(foodBank) {
+    if (!foodBank.operatingHours) return false;
+    
+    const now = new Date();
+    const currentDay = now.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    const currentTime = now.toTimeString().slice(0, 5);
+    
+    const dayHours = foodBank.operatingHours[currentDay];
+    if (!dayHours || dayHours === 'closed') return false;
+    
+    const [openTime, closeTime] = dayHours.split('-');
+    return currentTime >= openTime && currentTime <= closeTime;
+  }
+
+  // Check if a food bank is open today
+  isOpenToday(foodBank) {
+    if (!foodBank.operatingHours) return false;
+    
+    const currentDay = new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    const dayHours = foodBank.operatingHours[currentDay];
+    
+    return dayHours && dayHours !== 'closed';
+  }
+
   clearCache() {
     this.cache.clear();
   }
 }
 
-// Create and export a singleton instance
+// Create and export singleton instance
 const foodBankService = new FoodBankService();
 export default foodBankService;
 
-// Export the class for testing
 export { FoodBankService };
